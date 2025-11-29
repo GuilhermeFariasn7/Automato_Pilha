@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Autômato de Pilha</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Simulador de Autômato de Pilha (AP)</h1>
+        
+        <div class="grammar-info">
+            <h3>Gramática Utilizada (GLC):</h3>
+            <p>S → aD | cC</p>
+            <p>C → c</p>
+            <p>B → b</p>
+            <p>D → aDB | cCB</p>
+        </div>
+
+        <div class="input-section">
+            <label for="inputWord">Digite a palavra (use a, b, c):</label>
+            <input type="text" id="inputWord" placeholder="Ex: aaaccbbb">
+            <button id="runBtn">Executar Simulação</button>
+            <button id="stepBtn" disabled>Passo a Passo</button>
+            <button id="resetBtn">Reiniciar</button>
+        </div>
+
+        <div id="result" class="result"></div>
+
+        <div class="execution-table">
+            <h3>Passo a Passo da Execução</h3>
+            <table id="stepsTable">
+                <thead>
+                    <tr>
+                        <th>Passo</th>
+                        <th>Estado</th>
+                        <th>Entrada Restante</th>
+                        <th>Pilha (base → topo)</th>
+                        <th>Transição Aplicada</th>
+                    </tr>
+                </thead>
+                <tbody id="stepsBody">
+                    <!-- Aqui serão inseridos os passos dinamicamente -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
